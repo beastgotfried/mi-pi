@@ -1,0 +1,28 @@
+{
+  "subagents": {
+    "defaultThinking": "high",
+    "maxThinking": "xhigh",
+    "agentOverrides": {
+      "poteto-agent": {
+        "model": "openrouter/anthropic/claude-opus-5.5",
+        "thinking": "xhigh"
+      },
+      "poteto-reviewer": {
+        "model": "openrouter/anthropic/claude-opus-5.5",
+        "thinking": "high"
+      },
+      "poteto-fable-reviewer": {
+        "model": "openrouter/anthropic/claude-fable-5.2",
+        "thinking": "high"
+      },
+      "poteto-gemini-reviewer": {
+        "model": "google/gemini-4-neon",
+        "thinking": "xhigh"
+      },
+      "poteto-scout": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+        "thinking": "high"
+      }
+    }
+  }
+}
