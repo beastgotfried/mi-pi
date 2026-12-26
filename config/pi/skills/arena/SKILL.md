@@ -16,11 +16,11 @@ Use only when one immediate implementation could lock in the wrong design.
 
 ## Generate
 
-Use `poteto-agent` for each candidate. Each brief names its exact scope, output path, criteria, and required evidence. Do not allow candidates to edit one another's files.
+Use `main-agent` for each candidate. Each brief names its exact scope, output path, criteria, and required evidence. Do not allow candidates to edit one another's files.
 
 ## Judge
 
-Read every candidate and score it against each criterion. Use `poteto-reviewer`, `poteto-fable-reviewer`, and `poteto-gemini-reviewer` for a diverse panel when the decision justifies the cost. A missing panel response is a coverage gap, not agreement.
+Read every candidate and score it against each criterion. Use `main-reviewer`, `main-astra-reviewer`, and `main-gemini-reviewer` for a diverse panel when the decision justifies the cost. A missing panel response is a coverage gap, not agreement.
 
 ## Synthesize
 

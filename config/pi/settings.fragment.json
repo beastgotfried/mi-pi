@@ -1,25 +1,39 @@
 {
+  "theme": "dark",
+  "packages": [
+    "npm:@injaneity/pi-computer-use@0.5.1",
+    "npm:pi-subagents@0.90.0",
+    "npm:pi-web-access@0.48.0"
+  ],
+  "skills": ["!skills/firecrawl*/SKILL.md"],
+  "extensions": ["extensions/goal/index.ts"],
+  "doubleEscapeAction": "tree",
+  "defaultThinkingLevel": "high",
+  "enableAnalytics": false,
+  "retry": { "enabled": false },
+  "defaultProvider": "parsewave",
+  "defaultModel": "gpt-6.3-astra",
   "subagents": {
     "defaultThinking": "high",
     "maxThinking": "xhigh",
     "agentOverrides": {
-      "poteto-agent": {
+      "main-agent": {
         "model": "openrouter/anthropic/claude-opus-5.5",
         "thinking": "xhigh"
       },
-      "poteto-reviewer": {
+      "main-reviewer": {
         "model": "openrouter/anthropic/claude-opus-5.5",
         "thinking": "high"
       },
-      "poteto-fable-reviewer": {
-        "model": "openrouter/anthropic/claude-fable-5.2",
+      "main-astra-reviewer": {
+        "model": "parsewave/gpt-6.3-astra",
         "thinking": "high"
       },
-      "poteto-gemini-reviewer": {
+      "main-gemini-reviewer": {
         "model": "google/gemini-4-neon",
         "thinking": "xhigh"
       },
-      "poteto-scout": {
+      "main-scout": {
         "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
         "thinking": "high"
       }

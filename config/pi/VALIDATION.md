@@ -1,34 +1,24 @@
-# Validation
+# Validate the Pi profile
 
-## Passed
+Run these commands from the repository root with the [quick start prerequisites](README.md#quick-start):
 
-- Resource validator finds 37 skills, 22 playbooks, 24 principles, and five agents.
-- Five extension state tests pass.
-- `npx tsc -p config/pi/tsconfig.json` passes.
-- Pi loads the extension without errors in an isolated agent directory.
-- Pi discovers `poteto-mode` and the workflow skills.
-- `/poteto-mode off` and `/poteto-mode on` work without a provider call.
-- The nested settings merge preserves unrelated roles and scalar settings.
-- Local `AGENTS.md`, `settings.json` managed values, skills, agents, and extension files match this package.
-- `git diff --check` passes.
-- `npm run check` completes successfully after ignored model data hydration.
-
-The full repository check reports two existing lint infos in unrelated Chord example files. Those files remain unchanged.
-
-## Test boundaries
-
-No model request or paid token was used. No live subagent was launched. Role assignments were validated statically. Live model resolution and task-routing quality still need a normal user task after `/reload`.
-
-The `/subagents-models` probe could not run in the isolated agent directory because that directory had no provider credentials. This did not send a provider request.
-
-`npm install --ignore-scripts` reported one low and four high dependency findings. No automatic dependency repair or lockfile change was applied. This task does not modify the upstream dependency tree.
-
-## Local backup
-
-The pre-installation files are stored at:
-
-```text
-~/.pi/agent/backups/poteto-main-20261208T144000Z/
+```bash
+python3 config/validate.py
+node --test config/pi/extensions/*/state.test.ts
+python3 config/test_install.py
 ```
 
-The backup contains only `AGENTS.md` and `settings.json`. Existing sessions were not modified or stopped.
+The validator checks local resources, archive declarations, role definitions, skill references and playbooks. The Node tests cover the checklist and goal state.
+
+The install test downloads public dependencies into a temporary home. It verifies all 103 skill names and rejects a second installation over the existing profile. It starts Pi in offline RPC mode without a user prompt or provider credentials. It checks extension commands and explicit Firecrawl selection. Pi registers the main workflow as a command but does not advertise it in the model’s skill list.
+
+These checks do not test paid model requests, desktop permissions, or third-party accounts. They do not prove which skill a model will select for an arbitrary request.
+
+For changes to the extensions, use a hydrated development checkout and run:
+
+```bash
+npx tsc -p config/pi/tsconfig.json
+npm run check
+```
+
+These last two checks require the monorepo dependencies. The installer does not.

@@ -1,3 +1,17 @@
+# mi-pi configuration
+
+[Install the portable Pi profile](config/pi/README.md) from this branch. It includes all 103 skills, the main workflow, six agents, and persistent goals.
+
+```bash
+git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
+cd mi-pi
+python3 config/install.py
+```
+
+The installer creates a separate profile. See the [quick start](config/pi/README.md) for Pi installation, permissions, and login.
+
+---
+
 <p align="center">
   <a href="https://pi.dev">
     <img alt="pi logo" src="https://pi.dev/logo-auto.svg" width="128">

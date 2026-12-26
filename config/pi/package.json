@@ -6,7 +6,12 @@
   "license": "MIT",
   "keywords": ["pi-package"],
   "pi": {
-    "extensions": ["./extensions/poteto-main/index.ts"],
+    "extensions": [
+      "./extensions/main-workflow/index.ts",
+      "./extensions/goal/index.ts",
+      "./extensions/t3-reload/index.ts"
+    ],
+    "themes": ["./themes"],
     "skills": ["./skills"],
     "subagents": {
       "agents": ["./agents"]

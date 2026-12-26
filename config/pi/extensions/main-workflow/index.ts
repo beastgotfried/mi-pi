@@ -12,11 +12,11 @@ import {
 	type TodoState,
 } from "./state.ts";
 
-const MODE_ENTRY = "poteto-main-mode";
+const MODE_ENTRY = "main-workflow-mode";
 const TODO_TOOL = "pstack_todo";
-const skillPath = resolve(dirname(fileURLToPath(import.meta.url)), "../../skills/poteto-mode/SKILL.md");
+const skillPath = resolve(dirname(fileURLToPath(import.meta.url)), "../../skills/main-workflow/SKILL.md");
 
-export default function potetoMain(pi: ExtensionAPI) {
+export default function mainWorkflow(pi: ExtensionAPI) {
 	let enabled = true;
 	let todoState = initialTodoState();
 
@@ -28,7 +28,7 @@ export default function potetoMain(pi: ExtensionAPI) {
 			const restored = parseTodoState(entry.message.details);
 			if (restored) todoState = restored;
 		}
-		if (ctx.mode === "tui") ctx.ui.setStatus("poteto-main", enabled ? "poteto: main" : undefined);
+		if (ctx.mode === "tui") ctx.ui.setStatus("main-workflow", enabled ? "workflow: main" : undefined);
 	};
 
 	pi.on("session_start", async (_event, ctx) => restore(ctx));
@@ -36,34 +36,34 @@ export default function potetoMain(pi: ExtensionAPI) {
 
 	pi.on("before_agent_start", (event) => {
 		if (enabled) {
-			event.systemPromptOptions.sections.poteto_main = mainModeInstructions(skillPath);
+			event.systemPromptOptions.sections.main_workflow = mainModeInstructions(skillPath);
 		} else {
-			delete event.systemPromptOptions.sections.poteto_main;
+			delete event.systemPromptOptions.sections.main_workflow;
 		}
 	});
 
-	pi.registerCommand("poteto-mode", {
-		description: "Show or change the default Poteto workflow. Usage: /poteto-mode [status|on|off]",
+	pi.registerCommand("main-workflow", {
+		description: "Show or change the default main workflow. Usage: /main-workflow [status|on|off]",
 		handler: async (args, ctx) => {
 			const action = args.trim().toLowerCase() || "status";
 			if (action === "on" || action === "off") {
 				enabled = action === "on";
 				pi.appendEntry(MODE_ENTRY, { enabled });
-				ctx.ui.setStatus("poteto-main", enabled ? "poteto: main" : undefined);
+				ctx.ui.setStatus("main-workflow", enabled ? "workflow: main" : undefined);
 			} else if (action !== "status") {
-				ctx.ui.notify("Usage: /poteto-mode [status|on|off]", "error");
+				ctx.ui.notify("Usage: /main-workflow [status|on|off]", "error");
 				return;
 			}
-			ctx.ui.notify(`Poteto main workflow is ${enabled ? "enabled" : "disabled"}.`, "info");
+			ctx.ui.notify(`Main workflow is ${enabled ? "enabled" : "disabled"}.`, "info");
 		},
 	});
 
 	pi.registerTool({
 		name: TODO_TOOL,
-		label: "Poteto checklist",
-		description: "Maintain the current Poteto playbook checklist. Use set for playbook steps, add for one step, toggle to change completion, list to inspect, or clear at handoff.",
-		promptSnippet: "Track the active Poteto playbook and its verification steps",
-		promptGuidelines: ["Use pstack_todo for substantive Poteto tasks instead of an untracked mental checklist."],
+		label: "Workflow checklist",
+		description: "Maintain the current workflow playbook checklist. Use set for playbook steps, add for one step, toggle to change completion, list to inspect, or clear at handoff.",
+		promptSnippet: "Track the active workflow playbook and its verification steps",
+		promptGuidelines: ["Use pstack_todo for substantive tasks instead of an untracked mental checklist."],
 		executionMode: "sequential",
 		parameters: Type.Object({
 			action: Type.Union([

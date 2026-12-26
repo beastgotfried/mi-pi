@@ -4,7 +4,7 @@ Use for read-only questions. Do not edit files or create a PR.
 
 1. Restate the question and the evidence that would answer it.
 2. Read the relevant instructions, source, callers, tests, and history needed for that answer.
-3. Use `poteto-scout` only when independent mapping would reduce parent context or time.
+3. Use `main-scout` only when independent mapping would reduce parent context or time.
 4. Trace the real data flow and identify the ownership boundary.
 5. Distinguish observed facts, source interpretation, and uncertainty.
 6. Check the strongest counterexample before a consequential recommendation.

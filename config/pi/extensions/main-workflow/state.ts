@@ -57,13 +57,13 @@ export function reduceTodos(state: TodoState, action: TodoAction): TodoUpdate {
 }
 
 export function formatTodos(state: TodoState): string {
-	if (state.todos.length === 0) return "No Poteto checklist items.";
+	if (state.todos.length === 0) return "No workflow checklist items.";
 	return state.todos.map((item) => `[${item.done ? "x" : " "}] #${item.id}: ${item.text}`).join("\n");
 }
 
 export function mainModeInstructions(skillPath: string): string {
 	return [
-		"Poteto is your default engineering workflow for every substantive task.",
+		"Use the main engineering workflow for every substantive task.",
 		"Do not wait for a skill command or a separate workflow request.",
 		"For a simple question, answer directly without task ceremony.",
 		`For other tasks, read ${skillPath} before implementation and select its matching playbook.`,
@@ -82,7 +82,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function restoreMode(entries: readonly unknown[]): boolean {
 	let enabled = true;
 	for (const entry of entries) {
-		if (!isRecord(entry) || entry.type !== "custom" || entry.customType !== "poteto-main-mode") continue;
+		if (!isRecord(entry) || entry.type !== "custom" || entry.customType !== "main-workflow-mode") continue;
 		if (!isRecord(entry.data) || typeof entry.data.enabled !== "boolean") continue;
 		enabled = entry.data.enabled;
 	}

@@ -9,21 +9,21 @@ import {
 	restoreMode,
 } from "./state.ts";
 
-test("Poteto mode is enabled by default and restores an explicit choice", () => {
+test("Main workflow is enabled by default and restores an explicit choice", () => {
 	assert.equal(restoreMode([]), true);
-	assert.equal(restoreMode([{ type: "custom", customType: "poteto-main-mode", data: { enabled: false } }]), false);
+	assert.equal(restoreMode([{ type: "custom", customType: "main-workflow-mode", data: { enabled: false } }]), false);
 	assert.equal(restoreMode([
-		{ type: "custom", customType: "poteto-main-mode", data: { enabled: false } },
-		{ type: "custom", customType: "poteto-main-mode", data: { enabled: true } },
+		{ type: "custom", customType: "main-workflow-mode", data: { enabled: false } },
+		{ type: "custom", customType: "main-workflow-mode", data: { enabled: true } },
 	]), true);
 	assert.equal(restoreMode([{ type: "custom", customType: "other", data: { enabled: false } }]), true);
 });
 
 test("The default prompt requires automatic routing without a skill command", () => {
-	const prompt = mainModeInstructions("/tmp/poteto/SKILL.md");
-	assert.match(prompt, /default engineering workflow/);
+	const prompt = mainModeInstructions("/tmp/main/SKILL.md");
+	assert.match(prompt, /main engineering workflow/);
 	assert.match(prompt, /Do not wait for a skill command/);
-	assert.match(prompt, /\/tmp\/poteto\/SKILL\.md/);
+	assert.match(prompt, /\/tmp\/main\/SKILL\.md/);
 	assert.match(prompt, /Verify the real behavior/);
 });
 

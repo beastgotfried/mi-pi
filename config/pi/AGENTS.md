@@ -44,13 +44,13 @@ Use these words for these meanings:
 - Do not add empty words and phrases.
 - If a step is dangerous, write a warning before the step.
 
-## 3. DEFAULT POTETO WORKFLOW
+## 3. DEFAULT MAIN WORKFLOW
 
-- Apply `poteto-mode` automatically to every substantive task while the main workflow is enabled.
-- Use `/poteto-mode off` only when the operator explicitly disables the default workflow.
+- Apply `main-workflow` automatically to every substantive task while the main workflow is enabled.
+- Use `/main-workflow off` only when the operator explicitly disables the default workflow.
 - Do not wait for a skill command or a separate workflow request.
 - Answer simple questions directly without task ceremony.
-- Read `~/.pi/agent/skills/poteto-mode/SKILL.md` before substantive implementation.
+- Read `~/.pi/agent/skills/main-workflow/SKILL.md` before substantive implementation.
 - Select the matching playbook and record its steps with `pstack_todo`.
 - Read a principle skill before applying that principle.
 - Verify real behavior before a completion claim.
@@ -104,3 +104,20 @@ Use these words for these meanings:
 - Add a rule after a repeated problem or a repeated correction.
 - Prefer exact commands and completion checks over vague quality words.
 - Keep task-specific rules in scoped files or skills instead of the global file.
+
+## 6. OPEN SOURCE CONTRIBUTION HUNTING
+
+- Select repositories that match the operator's demonstrated skills before hunting for work.
+- Classify each repository as direct-PR or issue-first before selecting a contribution.
+- In a direct-PR repository, use the smallest real repair that the contribution rules allow.
+- In an issue-first repository, do not select an existing issue as the hunting target.
+- Read the source, tests, history, open issues, and open PRs to find a new defect.
+- Reproduce the new defect on the current upstream branch before drafting an issue.
+- Do not duplicate an existing issue, PR, or contributor's reproduction.
+- Keep existing issues as background evidence unless the operator explicitly asks to take one.
+- Draft a new issue from our own source finding and reproduction.
+- Ask for operator approval before filing the issue or sending public text.
+- Wait for `triage/accepted` before implementing an issue-first behavior repair.
+- Use the operator's fork and a topic branch for accepted work.
+- Verify the real runtime boundary that the defect affects.
+- Show the uncommitted diff before any commit, push, or PR.

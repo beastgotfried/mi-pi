@@ -1,104 +1,64 @@
-# Poteto main Pi profile
+# mi-pi: portable Pi profile
 
-This package makes the Poteto engineering workflow the default for every substantive Pi task. It does not require a separate profile or a manual skill command.
+Use this profile with the **published Pi CLI**. You do not need to build this fork. The configuration lives on the `config/super-setup` branch, not `main`.
 
-## Behavior
+**Review [AGENTS.md](AGENTS.md) before use.** This profile directs agents to commit and push completed work to writable remotes. It also permits bounded delegation. Edit those rules before your first task if you prefer manual approval. Pi runs extensions with your user permissions. A separate profile is not a sandbox.
 
-- Pi selects a playbook from the request.
-- `pstack_todo` records the active steps.
-- Specialist roles use the configured models and thinking levels.
-- The standing policy permits up to three concurrent children and six launches per run.
-- One writer owns each checkout or worktree.
-- Fresh read-only reviewers handle independent acceptance.
-- Real behavior checks are required before a completion claim.
+## Quick start
 
-Simple questions still receive direct answers. Autonomous loops, merges, deployments, and history rewrites still require explicit authority.
+Use macOS or Linux with Git, curl, Python 3.10+, Node.js 22.19+ and npm. Installation requires access to GitHub and the public npm registry. Use the tested Pi version:
+
+```bash
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
+git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
+cd mi-pi
+python3 config/validate.py
+python3 config/install.py
+cd ..
+```
+
+The installer creates `~/.pi/mi-pi`. It refuses to overwrite an existing directory. It does not modify `~/.pi/agent` or `~/.agents/skills`.
+
+Start Pi from your own project directory:
+
+```bash
+PI_CODING_AGENT_DIR="$HOME/.pi/mi-pi" pi
+```
+
+1. Use `/login` to connect your own provider if necessary.
+2. Select an available model with `/model`.
+3. Check `/main-workflow status` and `/goal status`.
+4. Ask Pi to inspect a project without edits.
+
+Use the same environment variable on each launch. To return to your original profile, run `pi` without it. To use this as a first installation instead, specify `--dir "$HOME/.pi/agent"` **only if that directory does not exist**.
 
 ## Contents
 
-- One automatic `poteto-mode` router.
-- Twenty-two task playbooks.
-- Twenty-four principle skills.
-- Twelve architecture, review, measurement, and handoff skills.
-- Five specialist agent definitions.
-- One default-mode extension with branch-aware checklists.
+- **103 skills**: 40 in [skills](skills/), 61 from [six verified archives](../skills.lock.json), and 2 from `pi-subagents`. The installer includes reference files. It does not copy your project data.
+- **32 Firecrawl skills** stay out of automatic discovery. [web-on-demand](skills/web-on-demand/SKILL.md) routes requests to individual files. The main workflow also stays out of the list because its extension selects it directly.
+- **Six agents**: one writer, one scout, three reviewers and a web researcher.
+- **Three local extensions**: workflow checklists, [persistent goals](extensions/goal/README.md) and RPC reload.
+- **Three npm packages**: computer use, subagents and web access. The installer pins direct versions and disables npm install scripts. npm resolves transitive dependencies at installation.
+- **Themes**: dark by default, with the optional `cat` theme.
 
-The extension does not register another `subagent` tool. Your installed `pi-subagents` package handles delegation.
-
-## Model roles
-
-`settings.fragment.json` contains only the managed `subagents` block.
-
-| Role | Model | Thinking |
-|---|---|---|
-| `poteto-agent` | `openrouter/anthropic/claude-opus-5.5` | `xhigh` |
-| `poteto-reviewer` | `openrouter/anthropic/claude-opus-5.5` | `high` |
-| `poteto-fable-reviewer` | `openrouter/anthropic/claude-fable-5.2` | `high` |
-| `poteto-gemini-reviewer` | `google/gemini-4-neon` | `xhigh` |
-| `poteto-scout` | `openrouter/deepseek/deepseek-v4.1-flash-1017` | `high` |
-
-The ordinary parent model does not change. Provider credentials and model catalogs stay outside this repository.
-
-## Install or update
-
-Run these commands from the repository root. They replace only the managed resources.
+To enable one Firecrawl command for a single launch:
 
 ```bash
-cp config/pi/AGENTS.md ~/.pi/agent/AGENTS.md
-mkdir -p ~/.pi/agent/skills ~/.pi/agent/agents ~/.pi/agent/extensions
-cp -R config/pi/skills/. ~/.pi/agent/skills/
-cp -R config/pi/agents/. ~/.pi/agent/agents/
-cp -R config/pi/extensions/poteto-main ~/.pi/agent/extensions/
+PI_CODING_AGENT_DIR="$HOME/.pi/mi-pi" pi --skill "$HOME/.pi/mi-pi/skills/firecrawl-search/SKILL.md"
 ```
 
-Merge `config/pi/settings.fragment.json` into `~/.pi/agent/settings.json`. Preserve all other settings.
+Use `/skill:firecrawl-search` in that session. Firecrawl needs its CLI and your account for live requests. Other service skills also need their own tools or accounts. Framer setup creates project context in your own shared skills directory. Desktop automation needs a graphical session and platform permissions. Use `/computer-use` to inspect its setup.
 
-A local merge with `jq` is:
+## Models and private configuration
 
-```bash
-jq -s '
-  def merge($a; $b):
-    ($a | keys + ($b | keys) | unique) as $keys |
-    reduce $keys[] as $key ({};
-      .[$key] =
-        if ($a[$key] | type) == "object" and ($b[$key] | type) == "object"
-        then merge($a[$key]; $b[$key])
-        elif $b[$key] == null then $a[$key]
-        else $b[$key]
-        end);
-  merge(.[0]; .[1])
-' ~/.pi/agent/settings.json config/pi/settings.fragment.json > /tmp/mi-pi-settings.json
-mv /tmp/mi-pi-settings.json ~/.pi/agent/settings.json
-```
+The default install omits the original model IDs. Choose your own chat model. Agents inherit that model unless you set overrides. The [settings fragment](settings.fragment.json) records the original model choices and effort levels.
 
-This merge preserves unrelated nested roles and settings. It replaces arrays and scalar values from the managed fragment.
+Use `python3 config/install.py --original-models --dir "$HOME/.pi/mi-pi-original"` only if you already have the required provider integrations. Set `PI_CODING_AGENT_DIR` to that directory at launch. This option selects the original models. It does not provide access to them.
 
-Create a timestamped backup before an update. Do not copy `auth.json`, `mcp-auth.json`, `models-store.json`, session files, or cache files into this repository.
+The installer does not copy provider adapters, credentials, authorization links, MCP connections, trust decisions, sessions or caches. Configure private services only in your local profile. Do not copy the installed profile back into Git.
 
-Run `/reload` in an existing session. New sessions load the profile automatically. `/poteto-mode status` reports the current state. `/poteto-mode off` disables it for that session. `/poteto-mode on` restores it.
+## Updates
 
-## Validate
+Pull the branch with `git pull --ff-only`. Install into a new directory with `python3 config/install.py --dir "$HOME/.pi/mi-pi-next"`. Select that directory at launch. Keep the old profile until you verify the new one. Use `/reload` for resource edits inside a profile.
 
-Run from the repository root:
-
-```bash
-python3 config/validate.py
-node --experimental-strip-types --test config/pi/extensions/poteto-main/state.test.ts
-npx tsc -p config/pi/tsconfig.json
-npm run check
-```
-
-`npm run check` needs hydrated ignored model data in a new worktree:
-
-```bash
-npm install --ignore-scripts
-npm run hydrate:model-data
-```
-
-Do not stage `packages/ai/src/providers/data/`. No model request is needed for the focused checks.
-
-## Provenance and limits
-
-See [PROVENANCE.md](PROVENANCE.md). The workflow is derived from Lauren Tan's MIT-licensed `pstack` and adapted for Pi.
-
-This package does not install Cursor cloud workers, automatic deployments, unattended merge loops, or a second subagent runtime. These features need separate review and explicit authority.
+See [validation](VALIDATION.md) and [provenance](PROVENANCE.md). The package manifest alone does not install the full profile.

@@ -13,4 +13,4 @@ description: Fan out up to three bounded research, review, or implementation sli
 6. Collect every result and record failures or missing evidence as gaps.
 7. Verify important worker claims yourself and return one consolidated report.
 
-Use `poteto-scout` for code mapping, `poteto-agent` for a scoped writer, and reviewer roles for independent analysis. Do not paste raw worker dumps into the parent response. Coverage is incomplete until every required slice has a result.
+Use `main-scout` for code mapping, `main-agent` for a scoped writer, and reviewer roles for independent analysis. Do not paste raw worker dumps into the parent response. Coverage is incomplete until every required slice has a result.

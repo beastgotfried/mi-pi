@@ -1,10 +1,10 @@
 ---
-name: poteto-mode
-description: Default Poteto engineering workflow for every substantive task. Automatically selects a playbook, coordinates bounded specialists, and verifies real behavior without requiring a skill command.
+name: main-workflow
+description: Default main engineering workflow for every substantive task. Automatically selects a playbook, coordinates bounded specialists, and verifies real behavior without requiring a skill command.
 disable-model-invocation: true
 ---
 
-# Poteto main workflow
+# Main workflow
 
 This is the main profile, not an optional side profile. Apply it automatically to substantive work. A simple question needs a direct answer, not a plan or delegation.
 
@@ -17,7 +17,7 @@ This is the main profile, not an optional side profile. Apply it automatically t
 5. Read every principle leaf that changes a decision.
 6. Execute, verify the real result, and report the evidence.
 
-Do not wait for `/skill:poteto-mode`. The command is optional. `/poteto-mode off` disables the workflow only when the user explicitly requests it.
+Do not wait for `/skill:main-workflow`. The command is optional. `/main-workflow off` disables the workflow only when the user explicitly requests it.
 
 ## Required routing
 
@@ -110,16 +110,16 @@ Read `../principle-<name>/SKILL.md` before applying a principle. Do not cite a p
 
 The standing main-profile policy authorizes bounded delegation when it gives clear value. Do not ask the user to invoke `pi-subagents` manually.
 
-- Use `poteto-scout` for focused read-only code mapping.
-- Use `poteto-agent` for one scoped writer task.
-- Use `poteto-reviewer` for independent acceptance.
-- Use `poteto-fable-reviewer` and `poteto-gemini-reviewer` only for diverse panels.
+- Use `main-scout` for focused read-only code mapping.
+- Use `main-agent` for one scoped writer task.
+- Use `main-reviewer` for independent acceptance.
+- Use `main-astra-reviewer` and `main-gemini-reviewer` only for diverse panels.
 - Use no more than three concurrent children and six total launches per run without new approval.
 - Keep one writer per checkout or worktree. Other children read, test, research, or review.
 - Give each child the goal, exact cwd, scope, relevant paths, authority, completion criteria, and required evidence.
 - Use fresh children for independent review. Preserve the parent's final acceptance authority.
 - Review every writer diff yourself. A child report is evidence, not automatic acceptance.
-- Use Fable only in a panel or after two failed Opus attempts on the same brief.
+- Use Astra only in a panel or after two failed Opus attempts on the same brief.
 
 Role model assignments live in `settings.json` under `subagents.agentOverrides`. Do not request Cursor `-fast` slugs or set OpenAI-only fast mode for Claude or Gemini.
 

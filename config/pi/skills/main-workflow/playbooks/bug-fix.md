@@ -6,9 +6,9 @@
 4. Identify the first incorrect state or broken contract that explains the defect.
 5. Choose the smallest repair and read `../../architect/SKILL.md` when it crosses a boundary.
 6. Add a focused failing behavior test first when it has a reasonable cost.
-7. Implement through one scoped `poteto-agent` or directly when delegation adds no value.
+7. Implement through one scoped `main-agent` or directly when delegation adds no value.
 8. Verify the original reproduction now passes and run relevant regression checks.
-9. Use a fresh `poteto-reviewer` for consequential behavior or shared-state changes.
+9. Use a fresh `main-reviewer` for consequential behavior or shared-state changes.
 10. Commit only the justified changes and follow the repository delivery policy.
 
 Do not ship a guard for an impossible internal state. Remove a hypothesis-driven change when its evidence fails. A green test suite without the original reproduction is insufficient.
