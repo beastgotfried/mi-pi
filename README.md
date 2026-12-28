@@ -2,13 +2,21 @@
 
 [Install the portable Pi profile](config/pi/README.md) from this branch. It includes all 103 skills, the main workflow, six agents, and persistent goals.
 
+One-shot install from the configuration branch:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/config/super-setup/install.sh | bash
+```
+
+Or clone the branch and run the bundled script:
+
 ```bash
 git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
 cd mi-pi
-python3 config/install.py
+bash install.sh
 ```
 
-The installer creates a separate profile. See the [quick start](config/pi/README.md) for Pi installation, permissions, and login.
+The script installs the pinned Pi CLI when needed, validates the profile, downloads every skill, installs the npm packages, and creates `~/.pi/mi-pi`. It does not copy credentials or modify `~/.pi/agent`. Pass `--dir PATH` for another profile directory, `--original-models` to keep the original model IDs, or `--skip-pi-install` when Pi is already managed. See the [quick start](config/pi/README.md) for permissions and login.
 
 ---
 

@@ -6,18 +6,23 @@ Use this profile with the **published Pi CLI**. You do not need to build this fo
 
 ## Quick start
 
-Use macOS or Linux with Git, curl, Python 3.10+, Node.js 22.19+ and npm. Installation requires access to GitHub and the public npm registry. Use the tested Pi version:
+Use macOS or Linux with Python 3.10+ and npm; the script installs the pinned Pi CLI when needed. Installation requires access to GitHub and the public npm registry.
+
+One-shot install from the configuration branch:
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
-git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
-cd mi-pi
-python3 config/validate.py
-python3 config/install.py
-cd ..
+curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/config/super-setup/install.sh | bash
 ```
 
-The installer creates `~/.pi/mi-pi`. It refuses to overwrite an existing directory. It does not modify `~/.pi/agent` or `~/.agents/skills`.
+Or clone the branch and use the same script locally:
+
+```bash
+git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
+cd mi-pi
+bash install.sh
+```
+
+The script runs the validator, installs the pinned Pi version when `pi` is missing, downloads all skill archives, installs the npm packages, and creates `~/.pi/mi-pi`. It refuses to overwrite an existing directory. It does not modify `~/.pi/agent` or `~/.agents/skills`. Pass `--dir PATH`, `--original-models`, or `--skip-pi-install` when needed.
 
 Start Pi from your own project directory:
 

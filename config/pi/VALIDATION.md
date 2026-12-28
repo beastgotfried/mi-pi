@@ -3,6 +3,7 @@
 Run these commands from the repository root with the [quick start prerequisites](README.md#quick-start):
 
 ```bash
+bash -n install.sh
 python3 config/validate.py
 node --test config/pi/extensions/*/state.test.ts
 python3 config/test_install.py
