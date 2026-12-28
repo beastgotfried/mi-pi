@@ -1,0 +1,99 @@
+[
+  {
+    "url": "https://codeload.github.com/cloudflare/skills/tar.gz/47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+    "sha256": "2b82ea1cecb97d3e60b30c5c4e3d8d259f5f97cc02e711a492fdb7c054b1f745",
+    "skills": [
+      "agents-sdk",
+      "artifacts",
+      "basin",
+      "cf-cli",
+      "cloudflare",
+      "cloudflare-app-bootstrap",
+      "cloudflare-email-service",
+      "cloudflare-one",
+      "cloudflare-one-migrations",
+      "durable-objects",
+      "flagship",
+      "frameworks-on-cloudflare",
+      "gateway-workers",
+      "k2",
+      "nextjs-on-cloudflare",
+      "sandbox-migrate-to-next",
+      "sandbox-next",
+      "sandbox-stable",
+      "turnstile-spin",
+      "web-perf",
+      "workers-best-practices",
+      "workers-development",
+      "workers-profiling",
+      "wrangler"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/firecrawl/skills/tar.gz/62553b444434279dff0954480192c6a59fe2cddc",
+    "sha256": "f51f911ad1972f2d51a928855ae71b5b544a6cc685d3ec55c7d0fa9185f054b7",
+    "skills": [
+      "core/firecrawl",
+      "core/firecrawl-agent",
+      "core/firecrawl-alexandria",
+      "core/firecrawl-crawl",
+      "core/firecrawl-developer-index",
+      "core/firecrawl-download",
+      "core/firecrawl-interact",
+      "core/firecrawl-map",
+      "core/firecrawl-monitor",
+      "core/firecrawl-parse",
+      "core/firecrawl-research-index",
+      "core/firecrawl-scrape",
+      "core/firecrawl-search",
+      "workflows/firecrawl-business-contacts",
+      "workflows/firecrawl-company-directories",
+      "workflows/firecrawl-competitive-intel",
+      "workflows/firecrawl-dashboard-reporting",
+      "workflows/firecrawl-deep-research",
+      "workflows/firecrawl-demo-walkthrough",
+      "workflows/firecrawl-fantasy-sports",
+      "workflows/firecrawl-job-postings",
+      "workflows/firecrawl-knowledge-base",
+      "workflows/firecrawl-knowledge-ingest",
+      "workflows/firecrawl-lead-gen",
+      "workflows/firecrawl-lead-research",
+      "workflows/firecrawl-market-research",
+      "workflows/firecrawl-qa",
+      "workflows/firecrawl-research-papers",
+      "workflows/firecrawl-seo-audit",
+      "workflows/firecrawl-shop",
+      "workflows/firecrawl-website-design-clone",
+      "workflows/firecrawl-workflows"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/vercel-labs/skills/tar.gz/c6f69c631292444cc541ac6d91e2226b0ff247da",
+    "sha256": "d5b6c28f45522de774fde00243195455e38e6603c8a625228e1607d533834fa9",
+    "skills": [
+      "find-skills"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/vercel-labs/agent-skills/tar.gz/5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "sha256": "3fa11f3c03f7506ac164a4f9f41c296e1a62ca6fe6c035347861489a8ccf6f5a",
+    "skills": [
+      "web-design-guidelines"
+    ]
+  },
+  {
+    "url": "https://registry.npmjs.org/rea-agents/-/rea-agents-6.7.0.tgz",
+    "sha256": "20958a66dba1a011e50a486beb9463a343128ed368c984f94065362c13f51f90",
+    "skills": [
+      "reverse-engineer-anything"
+    ]
+  },
+  {
+    "url": "https://registry.npmjs.org/@framer/agent/-/agent-0.0.48.tgz",
+    "sha256": "b912c7692ada7bb5fd129ec08df0546db00e0e036e59798304daa24e81896343",
+    "skills": [
+      "framer",
+      "framer-code-components"
+    ]
+  }
+]

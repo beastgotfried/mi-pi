@@ -1,0 +1,20 @@
+{
+  "name": "@beastgotfried/mi-pi-main",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": [
+      "./extensions/main-workflow/index.ts",
+      "./extensions/goal/index.ts",
+      "./extensions/t3-reload/index.ts"
+    ],
+    "themes": ["./themes"],
+    "skills": ["./skills"],
+    "subagents": {
+      "agents": ["./agents"]
+    }
+  }
+}
