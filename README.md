@@ -20,8 +20,6 @@ The script installs the pinned Pi CLI when needed, validates the profile, downlo
 
 ---
 
----
-
 <p align="center">
   <a href="https://pi.dev">
     <img alt="pi logo" src="https://pi.dev/logo-auto.svg" width="128">
