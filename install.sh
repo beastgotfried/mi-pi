@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 REPO_URL="${MI_PI_REPO_URL:-https://github.com/beastgotfried/mi-pi.git}"
-BRANCH="${MI_PI_BRANCH:-config/super-setup}"
+BRANCH="${MI_PI_BRANCH:-main}"
 PI_VERSION="${MI_PI_PI_VERSION:-1.10.0}"
 TARGET="${MI_PI_DIR:-$HOME/.pi/mi-pi}"
 ORIGINAL_MODELS=0
@@ -42,7 +42,7 @@ Options:
 Environment:
   MI_PI_DIR              Same as --dir
   MI_PI_REPO_URL         Git repository URL (default: GitHub mi-pi)
-  MI_PI_BRANCH           Git branch (default: config/super-setup)
+  MI_PI_BRANCH           Git branch (default: main)
   MI_PI_PI_VERSION       Pi version installed when pi is missing (default: 1.10.0)
 EOF
 }

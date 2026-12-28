@@ -11,13 +11,13 @@ Use macOS or Linux with Python 3.10+ and npm; the script installs the pinned Pi 
 One-shot install from the configuration branch:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/config/super-setup/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/main/install.sh | bash
 ```
 
 Or clone the branch and use the same script locally:
 
 ```bash
-git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
+git clone --depth 1 --branch main https://github.com/beastgotfried/mi-pi.git
 cd mi-pi
 bash install.sh
 ```

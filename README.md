@@ -5,13 +5,13 @@
 One-shot install from the configuration branch:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/config/super-setup/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/main/install.sh | bash
 ```
 
 Or clone the branch and run the bundled script:
 
 ```bash
-git clone --depth 1 --branch config/super-setup https://github.com/beastgotfried/mi-pi.git
+git clone --depth 1 --branch main https://github.com/beastgotfried/mi-pi.git
 cd mi-pi
 bash install.sh
 ```
