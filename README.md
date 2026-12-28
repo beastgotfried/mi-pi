@@ -1,8 +1,8 @@
 # mi-pi configuration
 
-[Install the portable Pi profile](config/pi/README.md) from this branch. It includes all 103 skills, the main workflow, six agents, and persistent goals.
+[Install the portable Pi profile](config/pi/README.md). It includes all 103 skills, the main workflow, six agents, and persistent goals.
 
-One-shot install from the configuration branch:
+One-shot install from `main`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/main/install.sh | bash

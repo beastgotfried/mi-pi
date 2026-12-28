@@ -1,6 +1,6 @@
 # mi-pi: portable Pi profile
 
-Use this profile with the **published Pi CLI**. You do not need to build this fork. The configuration lives on the `config/super-setup` branch, not `main`.
+Use this profile with the **published Pi CLI**. You do not need to build this fork. The configuration lives on the `main` branch.
 
 **Review [AGENTS.md](AGENTS.md) before use.** This profile directs agents to commit and push completed work to writable remotes. It also permits bounded delegation. Edit those rules before your first task if you prefer manual approval. Pi runs extensions with your user permissions. A separate profile is not a sandbox.
 
@@ -8,7 +8,7 @@ Use this profile with the **published Pi CLI**. You do not need to build this fo
 
 Use macOS or Linux with Python 3.10+ and npm; the script installs the pinned Pi CLI when needed. Installation requires access to GitHub and the public npm registry.
 
-One-shot install from the configuration branch:
+One-shot install from `main`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/beastgotfried/mi-pi/main/install.sh | bash
